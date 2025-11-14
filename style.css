@@ -1,0 +1,181 @@
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+
+body {
+  font-family: "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
+  background: #f3f6f7;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  background:#0b6b4a;
+  color:white;
+  box-shadow: 0 4px 8px rgba(2,6,23,0.12);
+}
+.nav-left { display:flex; align-items:center; gap:12px; }
+.nav-logo { height:44px; width:auto; border-radius:6px; object-fit:contain; }
+.site-title h1 { font-size:18px; line-height:1; }
+.site-title small { display:block; font-size:12px; opacity:0.9; }
+.nav-right { display:flex; gap:10px; align-items:center; }
+.stat {
+  background: rgba(255,255,255,0.08);
+  padding:6px 10px;
+  border-radius:8px;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  font-weight:600;
+  font-size:14px;
+}
+
+.hero {
+  text-align:center;
+  padding:28px 18px;
+  color:white;
+  background: linear-gradient(90deg, #2e7d32 0%, #66bb6a 100%);
+}
+.hero-logo { height:84px; margin:0 auto 10px; display:block; }
+.hero-title { font-size:22px; margin-bottom:6px; }
+.hero-slogan { font-size:14px; opacity:0.95; margin-bottom:10px; }
+.hero-clock { font-weight:700; margin-top:6px; }
+
+
+.main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 18px;
+  padding: 18px;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #fff;
+  border-radius:10px;
+  padding:16px;
+  width:100%;
+  height:180px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.18s ease;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+}
+
+
+.card-header {
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+}
+.card-header h4 {
+  font-size:16px;
+  line-height:1.2;
+}
+.card-header h4 small {
+  display:block;
+  font-size:12px;
+  color:#666;
+  margin-top:4px;
+  font-weight:600;
+}
+.right-heart {
+  font-size: 20px;
+  color: #ef4444; 
+  cursor: pointer;
+  user-select: none;
+}
+
+
+.card .number {
+  text-align:center;
+  font-size:18px;
+  font-weight:700;
+}
+.card .badge {
+  display:block;
+  width: fit-content;
+  margin: 8px auto;
+  padding:4px 10px;
+  background:#eef2f3;
+  border-radius:12px;
+  font-size:12px;
+  color:#1f2937;
+}
+
+
+.card .card-buttons {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.btn {
+  padding:8px 12px;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+}
+.btn:active { transform: translateY(1px); }
+.btn.copy { background:#fff3cd; border:1px solid #ffeeba; }
+.btn.call { background:#0b6b4a; color:#fff; border:1px solid rgba(0,0,0,0.06); }
+
+.history {
+  background:#fff;
+  border-radius:10px;
+  padding:12px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+  display:flex;
+  flex-direction:column;
+  height: calc(100% - 36px);
+}
+.history-top { display:flex; justify-content:space-between; align-items:center; }
+.history-top h3 { font-size:16px; }
+.clear-history {
+  background:#ef5350;
+  color:white;
+  padding:6px 10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+}
+.history-body { margin-top:10px; overflow:auto; flex:1 1 auto; padding-right:6px; }
+.history-list { list-style:none; }
+.history-item { padding:10px 8px; border-bottom:1px solid #f1f3f4; font-size:14px; }
+.history-item .title { font-weight:700; }
+.history-item .time { font-size:12px; color:#64748b; margin-top:6px; }
+.history-footer { text-align:center; padding-top:8px; }
+#historyEmptyNote { color:#6b7280; font-size:13px; }
+
+
+@media (max-width: 1000px) {
+  .main { grid-template-columns:1fr; }
+  .history { order:2; margin-top:10px; }
+  .cards { order:1; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+@media (max-width: 600px) {
+  .card { height:200px; }
+}
