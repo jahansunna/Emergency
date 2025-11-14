@@ -54,7 +54,7 @@ callButtons.forEach(button => {
         <span class="text-sm">${time}</span>
       `;
       callHistory.appendChild(historyCard);
-    } else {
+    } else { 
       alert("You do not have enough coin!");
     }
   });
